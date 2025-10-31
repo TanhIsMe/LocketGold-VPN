@@ -4,5 +4,33 @@ const mapping = {
   'Locket': ['Gold']
 };
 // =========   Phần cố định  ========= // 
-// =========  @Ohoang7 ========= // 
-var ua=$request.headers["User-Agent"]||$request.headers["user-agent"],obj=JSON.parse($response.body);obj.Attention="Chúc mừng bạn! Vui lòng không bán hoặc chia sẻ cho người khác!";var ohoang7={is_sandbox:!1,ownership_type:"PURCHASED",billing_issues_detected_at:null,period_type:"normal",expires_date:"2099-12-18T01:04:17Z",grace_period_expires_date:null,unsubscribe_detected_at:null,original_purchase_date:"2025-10-31T01:04:18Z",purchase_date:"2025-10-31T01:04:17Z",store:"app_store"},vuong2023={grace_period_expires_date:null,purchase_date:"2025-10-31T01:04:17Z",product_identifier:"com.ohoang7.premium.yearly",expires_date:"2099-12-18T01:04:17Z"};const match=Object.keys(mapping).find(e=>ua.includes(e));if(match){let[e,s]=mapping[match];s?(vuong2023.product_identifier=s,obj.subscriber.subscriptions[s]=ohoang7):obj.subscriber.subscriptions["com.ohoang7.premium.yearly"]=ohoang7,obj.subscriber.entitlements[e]=vuong2023}else obj.subscriber.subscriptions["com.ohoang7.premium.yearly"]=ohoang7,obj.subscriber.entitlements.pro=vuong2023;$done({body:JSON.stringify(obj)});
+// =========  @crack ========= // 
+var ua = $request.headers["User-Agent"] || $request.headers["user-agent"],
+  obj = JSON.parse($response.body);
+obj.Attention = "Chúc mừng bạn! Vui lòng không bán hoặc chia sẻ cho người khác!";
+var crack = {
+      is_sandbox: !1,
+      ownership_type: "PURCHASED",
+      billing_issues_detected_at: null,
+      period_type: "normal",
+      expires_date: "2099-01-09T10:10:14Z",
+      grace_period_expires_date: null,
+      unsubscribe_detected_at: null,
+      original_purchase_date: "2025-03-27T10:10:15Z",
+      purchase_date: "2025-03-27T10:10:14Z",
+      store: "app_store"
+  },
+  locketGold = {
+      grace_period_expires_date: null,
+      purchase_date: "2025-03-27T10:10:14Z",
+      product_identifier: "com.crack.premium.yearly",
+      expires_date: "2099-01-09T10:10:14Z"
+  };
+const match = Object.keys(mapping).find(e => ua.includes(e));
+if (match) {
+  let [e, s] = mapping[match];
+  s ? (locketGold.product_identifier = s, obj.subscriber.subscriptions[s] = crack) : obj.subscriber.subscriptions["com.crack.premium.yearly"] = crack, obj.subscriber.entitlements[e] = locketGold
+} else obj.subscriber.subscriptions["com.crack.premium.yearly"] = crack, obj.subscriber.entitlements.pro = locketGold;
+$done({
+  body: JSON.stringify(obj)
+});
